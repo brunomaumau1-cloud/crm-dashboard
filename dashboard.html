@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Deal Dashboard</title>
+
+<style>
+body{
+    font-family: Arial;
+    background:#f4f6f9;
+    padding:40px;
+}
+
+h1{
+    color:#1f4e79;
+}
+
+button{
+    padding:10px 20px;
+    background:#1f4e79;
+    color:white;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+
+table{
+    border-collapse:collapse;
+    width:100%;
+    margin-top:20px;
+}
+
+th, td{
+    border:1px solid #ccc;
+    padding:10px;
+}
+
+th{
+    background:#1f4e79;
+    color:white;
+}
+</style>
+
+</head>
+
+<body>
+
+<h1>Deal CRM Dashboard</h1>
+
+<button onclick="fetchDealEntities()">Load Deals</button>
+
+<table id="dealTable">
+<thead>
+<tr>
+<th>Job Number</th>
+<th>Client</th>
+<th>Vessel</th>
+<th>Status</th>
+<th>Quote Value (USD)</th>
+</tr>
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+
+<script>
+
+async function fetchDealEntities() {
+
+    const response = await fetch(`/api/apps/69b558987181f9bf9a94757a/entities/Deal`, {
+        headers: {
+            'api_key': '78e0d6cc00d34b47aafd4d78c5242b2b',
+            'Content-Type': 'application/json'
+        }
+    });
+
+    const data = await response.json();
+
+    const table = document.querySelector("#dealTable tbody");
+    table.innerHTML="";
+
+    data.forEach(deal => {
+
+        const row = `
+        <tr>
+        <td>${deal.job_number}</td>
+        <td>${deal.client}</td>
+        <td>${deal.vessel}</td>
+        <td>${deal.status}</td>
+        <td>${deal.quote_value_usd}</td>
+        </tr>
+        `;
+
+        table.innerHTML += row;
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
